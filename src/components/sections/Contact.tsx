@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 import { useSiteContent } from '@/hooks/useSiteContent';
 import { Icon } from '@/components/ui/Icon';
 import { MathBackground } from '@/components/ui/MathBackground';
-import { formatPhone, telHref } from '@/utils/validation';
+import { formatPhone, smsHref, telHref } from '@/utils/validation';
 
 /**
  * Contact.
  *
- * On a phone the number is a `tel:` link, so tapping it dials rather than making someone
+ * The "Text" button is an `sms:` link. The number below it is a `tel:` link, so tapping it dials rather than making someone
  * copy digits out of a page. `telHref` also adds the country code, which matters if the
  * number is ever tapped from abroad.
  */
@@ -37,7 +37,7 @@ export function Contact() {
 
           <div className="btn-row contact__actions">
             {contact.phone && (
-              <a href={telHref(contact.phone)} className="btn btn--primary btn--lg">
+              <a href={smsHref(contact.phone)} className="btn btn--primary btn--lg">
                 <Icon name="phone" size={19} />
                 {contact.phoneCtaLabel || `Text ${formatPhone(contact.phone)}`}
               </a>

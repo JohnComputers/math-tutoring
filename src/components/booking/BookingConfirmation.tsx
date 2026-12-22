@@ -4,7 +4,7 @@ import type { BookingReceipt } from '@/services/bookings';
 import type { SiteSettings } from '@/types';
 import { downloadIcs } from '@/utils/ics';
 import { formatDateKey, formatInstantTime, timeZoneAbbreviation, toDateKey } from '@/utils/time';
-import { formatPhone, telHref } from '@/utils/validation';
+import { formatPhone, smsHref } from '@/utils/validation';
 import { Icon } from '@/components/ui/Icon';
 
 /**
@@ -144,7 +144,7 @@ export function BookingConfirmation({
             Add to calendar
           </button>
           {site.contact.phone && (
-            <a href={telHref(site.contact.phone)} className="btn btn--ghost-dark">
+            <a href={smsHref(site.contact.phone)} className="btn btn--ghost-dark">
               <Icon name="phone" size={18} />
               Text {site.tutorName.split(' ')[0]}
             </a>
@@ -160,7 +160,7 @@ export function BookingConfirmation({
         <p>
           Text{' '}
           {site.contact.phone ? (
-            <a href={telHref(site.contact.phone)}>{formatPhone(site.contact.phone)}</a>
+            <a href={smsHref(site.contact.phone)}>{formatPhone(site.contact.phone)}</a>
           ) : (
             'the number on the contact page'
           )}{' '}

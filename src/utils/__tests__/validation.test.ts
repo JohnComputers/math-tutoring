@@ -11,6 +11,7 @@ import {
   isValidEmail,
   isValidPhone,
   normalisePhone,
+  smsHref,
   telHref,
   validateBookingForm,
 } from '../validation';
@@ -61,6 +62,11 @@ describe('phone handling', () => {
   test('telHref adds a country code to bare US numbers', () => {
     expect(telHref('786-452-6881')).toBe('tel:+17864526881');
     expect(telHref('+442079460958')).toBe('tel:+442079460958');
+  });
+
+  test('smsHref opens a text message to the same number', () => {
+    expect(smsHref('786-452-6881')).toBe('sms:+17864526881');
+    expect(smsHref('+442079460958')).toBe('sms:+442079460958');
   });
 });
 

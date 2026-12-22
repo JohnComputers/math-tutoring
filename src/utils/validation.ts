@@ -60,6 +60,11 @@ export function telHref(raw: string): string {
   return digits.length === 10 ? `tel:+1${digits}` : `tel:${digits}`;
 }
 
+/** An `sms:` href, for links whose label says "Text". */
+export function smsHref(raw: string): string {
+  return telHref(raw).replace(/^tel:/, 'sms:');
+}
+
 export function isValidPhone(raw: string): boolean {
   const normalised = normalisePhone(raw);
   const digits = normalised.replace(/\D/g, '');

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useScrollLock } from '@/hooks/useMotion';
 import { useSiteContent } from '@/hooks/useSiteContent';
-import { telHref } from '@/utils/validation';
+import { smsHref } from '@/utils/validation';
 import { Icon } from '@/components/ui/Icon';
 import './Header.css';
 
@@ -175,7 +175,7 @@ export function Header() {
             Schedule a Session
           </Link>
           {site.contact.phone && (
-            <a href={telHref(site.contact.phone)} className="btn btn--ghost-dark btn--block">
+            <a href={smsHref(site.contact.phone)} className="btn btn--ghost-dark btn--block">
               <Icon name="phone" size={18} />
               {site.contact.phoneCtaLabel || site.contact.phone}
             </a>
